@@ -1,0 +1,204 @@
+/* 🔥 ENQUIRY BUTTON */
+.enquiry-btn {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    background: linear-gradient(135deg, #7b5cff, #a18bff);
+    color: white;
+    padding: 14px 10px;
+    writing-mode: vertical-rl;
+    border-radius: 10px 0 0 10px;
+    cursor: pointer;
+    z-index: 1000000;
+    box-shadow: 0 0 10px rgba(123, 92, 255, 0.6);
+  }
+  
+  /* 🌌 OVERLAY */
+  .enquiry-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+  
+  /* ✨ FORM BOX (GLASS EFFECT) */
+  .enquiry-box {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 16px;
+    width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+  }
+  
+  /* 🎨 SPARKLES */
+  .enquiry-box::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(123,92,255,0.15) 10%, transparent 10%);
+    background-size: 40px 40px;
+    animation: sparkleMove 6s linear infinite;
+    top: -50%;
+    left: -50%;
+  
+    pointer-events: none;   /* ✅ ADD THIS */
+  }
+  .enquiry-box {
+    position: relative;
+    z-index: 2;
+  }
+  .enquiry-box input,
+.enquiry-box textarea,
+.react-tel-input {
+  position: relative;
+  z-index: 3;
+}
+  
+  @keyframes sparkleMove {
+    from { transform: translate(0,0); }
+    to { transform: translate(100px,100px); }
+  }
+  
+  /* ❌ CLOSE BUTTON */
+  .close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    border: none;
+    background: none;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  
+  /* 🧾 INPUTS */
+  .enquiry-box input,
+  .enquiry-box textarea {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    outline: none;
+    transition: 0.3s;
+  }
+  
+  .enquiry-box input:focus,
+  .enquiry-box textarea:focus {
+    border-color: #7b5cff;
+    box-shadow: 0 0 5px rgba(123,92,255,0.4);
+  }
+  
+  /* 📱 PHONE INPUT FIX */
+  .phone-container {
+    width: 100%;
+  }
+  
+  .phone-input {
+    width: 100% !important;
+    height: 45px !important;
+    border-radius: 8px !important;
+    border: 1px solid #ddd !important;
+    padding-left: 50px !important;
+  }
+  
+  /* FLAG FIX */
+  .react-tel-input .flag-dropdown {
+    border-radius: 8px 0 0 8px !important;
+    border: 1px solid #ddd !important;
+    background: #fff !important;
+  }
+  
+  /* COUNTRY LIST */
+  .react-tel-input .country-list {
+    border-radius: 8px;
+  }
+  
+  /* 🔘 SUBMIT BUTTON */
+  .submit-btn {
+    background: linear-gradient(135deg, #7b5cff, #a18bff);
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+  }
+  
+  .submit-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(123,92,255,0.6);
+  }
+  
+  /* ❗ ERROR */
+  .error {
+    color: red;
+    font-size: 12px;
+    margin-top: -10px;
+  }
+  
+  /* 🎉 SUCCESS POPUP */
+  .success-popup {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99999;
+  }
+  
+  .success-box {
+    background: linear-gradient(135deg, #6ee7b7, #3b82f6);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-weight: bold;
+    animation: slideIn 0.5s ease;
+  }
+  
+  /* 🎬 ANIMATION */
+  @keyframes slideIn {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  /* FIX FULL PHONE INPUT */
+.react-tel-input {
+    width: 100%;
+  }
+  
+  .react-tel-input .form-control {
+    width: 100% !important;
+    height: 50px !important;
+    border-radius: 10px !important;
+    border: 1px solid #ddd !important;
+    padding-left: 60px !important;
+    font-size: 14px;
+  }
+  
+  /* FLAG BOX FIX */
+  .react-tel-input .flag-dropdown {
+    border-radius: 10px 0 0 10px !important;
+    border: 1px solid #ddd !important;
+    background: white !important;
+  }
+  
+  /* REMOVE EXTRA BORDER */
+  .react-tel-input .selected-flag {
+    padding: 0 10px !important;
+  }

@@ -1,0 +1,163 @@
+/* ================= ROOT ================= */
+:root {
+  --primary: #6366f1;
+  --secondary: #8b5cf6;
+  --accent: #22d3ee;
+
+  --glass: rgba(255, 255, 255, 0.15);
+  --border: rgba(255, 255, 255, 0.25);
+
+  --text: #0f172a;
+  --muted: #64748b;
+}
+
+/* ================= LAYOUT ================= */
+.player-page {
+  display: flex;
+  height: 100vh;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+  width: 28%;
+  padding: 20px;
+  overflow-y: auto;
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid var(--border);
+}
+
+.section {
+  margin-bottom: 20px;
+}
+
+.section h4 {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.video-item {
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--muted);
+  transition: 0.3s;
+}
+
+.video-item:hover {
+  background: rgba(99,102,241,0.15);
+  color: var(--primary);
+}
+
+.video-item.active {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+}
+
+/* ================= VIDEO ================= */
+.video-container {
+  width: 72%;
+  padding: 20px;
+}
+
+.video-wrapper {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: black;
+}
+
+/* ❌ REMOVED padding-bottom (THIS FIXES GAP) */
+
+.video-player {
+  width: 100%;
+  height: 450px;
+  object-fit: contain;
+}
+
+/* ================= SEEK ICON ================= */
+.seek-icon {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 40px;
+  color: white;
+}
+
+.seek-icon.back { left: 30%; }
+.seek-icon.forward { left: 70%; }
+
+/* ================= SUBTITLE (ONLY ONE CLEAN VERSION) ================= */
+.custom-subtitle {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 75%;
+  text-align: center;
+
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+
+  background: rgba(0, 0, 0, 0.75);
+  padding: 6px 12px;
+  border-radius: 6px;
+
+  pointer-events: none;
+  transition: bottom 0.25s ease;
+
+  bottom: 8px; /* DEFAULT POSITION */
+}
+
+/* 🔥 HOVER LIKE UDEMY */
+.video-wrapper:hover .custom-subtitle {
+  bottom: 55px;
+}
+
+/* ================= COMMENTS ================= */
+.comments {
+  margin-top: 30px;
+}
+
+.comment {
+  background: var(--glass);
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .player-page {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: 200px;
+  }
+
+  .video-container {
+    width: 100%;
+  }
+
+  .video-player {
+    height: 250px;
+  }
+}
+
+.sidebar {
+  scroll-behavior: smooth;
+}
+
+.video-item.active {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  animation: highlight 0.4s ease;
+}
+
+@keyframes highlight {
+  from { transform: scale(0.95); }
+  to { transform: scale(1); }
+}

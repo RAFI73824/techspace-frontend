@@ -1,0 +1,213 @@
+/* ========================= */
+/* RESET */
+/* ========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ========================= */
+/* NAVBAR */
+/* ========================= */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  background: #071a35;
+}
+
+.navbar h2 {
+  color: #ff9f1c;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #ff9f1c;
+}
+
+/* ========================= */
+/* HERO */
+/* ========================= */
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 80px 60px;
+  background: #071a35;
+  color: white;
+}
+
+.hero-left {
+  max-width: 500px;
+}
+
+.hero-left h1 {
+  font-size: 48px;
+}
+
+.hero-left span {
+  color: #ff9f1c;
+}
+
+/* ========================= */
+/* COURSES */
+/* ========================= */
+
+.courses-section {
+  padding: 80px 60px;
+  background: #f8f9fc;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.course-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* ========================= */
+/* 🔥 FLOATING WHATSAPP */
+/* ========================= */
+
+/* parent container */
+.floating-whatsapp {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 999999;
+}
+
+/* button */
+.whatsapp-btn {
+  width: 60px;
+  height: 60px;
+
+  background: #25d366;
+  color: white;
+
+  border-radius: 50%;
+  font-size: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-decoration: none;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* hover */
+.whatsapp-btn:hover {
+  transform: scale(1.1);
+  background: #1ebe5d;
+}
+
+/* tooltip */
+.whatsapp-text {
+  position: absolute;
+  right: 70px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  background: #25d366;
+  color: white;
+
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+
+  white-space: nowrap;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.whatsapp-btn:hover .whatsapp-text {
+  opacity: 1;
+}
+
+/* animation */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.whatsapp-btn {
+  animation: bounce 2s infinite;
+}
+/* ===== FORCE RIGHT FIX (ULTIMATE) ===== */
+
+.whatsapp-container {
+  position: fixed !important;
+
+  bottom: 20px !important;
+  right: 20px !important;
+
+  left: auto !important;
+  top: auto !important;
+
+  z-index: 999999 !important;
+
+  width: auto;
+  height: auto;
+}
+
+/* button */
+.whatsapp-btn {
+  width: 65px;
+  height: 65px;
+
+  background: #25d366;
+  color: #fff;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 30px;
+
+  text-decoration: none;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+
+  transition: all 0.3s ease;
+}
+
+/* hover */
+.whatsapp-btn:hover {
+  transform: scale(1.1);
+  background: #1ebe5d;
+}
