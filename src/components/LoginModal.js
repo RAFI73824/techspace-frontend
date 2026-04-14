@@ -2,200 +2,196 @@ import React, { useState, useContext } from "react";
 import "./LoginModal.css";
 import { AuthContext } from "./AuthContext";
 import { GoogleLogin } from "@react-oauth/google";
-import { jwtDecode } from "jwt-decode";
-
-const API = "http://localhost:8081/api/auth";
 
 function LoginModal({ isOpen, onClose }) {
-  const { login } = useContext(AuthContext);
+const { login } = useContext(AuthContext);
 
-  const [activeTab, setActiveTab] = useState("google");
+const API_BASE = "https://techspace-backend-1.onrender.com/api/auth";
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+const [activeTab, setActiveTab] = useState("google");
+const [email, setEmail] = useState("");
+const [password, setPassword] = useState("");
+const [phone, setPhone] = useState("");
+const [countryCode, setCountryCode] = useState("+91");
+const [otp, setOtp] = useState("");
+const [otpSent, setOtpSent] = useState(false);
+const [message, setMessage] = useState("");
+const [isError, setIsError] = useState(false);
+const [showRegister, setShowRegister] = useState(false);
+const [showReset, setShowReset] = useState(false);
 
-  const [phone, setPhone] = useState("");
-  const [countryCode, setCountryCode] = useState("+91");
-  const [otp, setOtp] = useState("");
-  const [otpSent, setOtpSent] = useState(false);
+if (!isOpen) return null;
 
-  const [message, setMessage] = useState("");
-  const [isError, setIsError] = useState(false);
-
-  const [showRegister, setShowRegister] = useState(false);
-  const [showReset, setShowReset] = useState(false);
-
-  if (!isOpen) return null;
-
-  // ================= GOOGLE LOGIN =================
-  const handleGoogleSuccess = async (cred) => {
-  try {
-    const token = cred.credential;
-
-    console.log("Google Token:", token);
-
-    const res = await fetch(`${API_BASE}/google`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ token })
-    });
-
-    const data = await res.json();
-
-    if (!res.ok) {
-      throw new Error("Backend login failed");
-    }
-
-    finalizeLogin(data);
-
-  } catch (err) {
-    console.error("Google Login Error:", err);
-    setIsError(true);
-    setMessage("Google login failed");
-  }
+// ✅ Finalize login
+const finalizeLogin = (data) => {
+login(data.user);
+localStorage.setItem("token", data.token);
+onClose();
 };
 
-  // ================= EMAIL LOGIN =================
-  const handleEmailLogin = async () => {
-    try {
-      const res = await fetch(`${API}/email-login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
+// ✅ Google login (FIXED)
+const handleGoogleSuccess = async (cred) => {
+try {
+const token = cred.credential;
 
-      const data = await res.json();
+```
+  const res = await fetch(`${API_BASE}/google`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ token }),
+  });
 
-      if (!res.ok) {
-        setIsError(true);
-        setMessage("User not found or wrong password");
-        return;
-      }
+  const data = await res.json();
 
-      login(data.user);
-      localStorage.setItem("token", data.token);
+  if (!res.ok) throw new Error("Google login failed");
 
-      setMessage("Login successful");
-      onClose();
+  finalizeLogin(data);
+} catch (err) {
+  console.error(err);
+  setIsError(true);
+  setMessage("Google login failed");
+}
+```
 
-    } catch {
-      setIsError(true);
-      setMessage("Login failed");
-    }
-  };
-
-  // ================= REGISTER =================
-  const handleRegister = async () => {
-    try {
-      const res = await fetch(`${API}/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email,
-          password,
-          name: email.split("@")[0],
-          phone: "TEMP" + Date.now(),
-        }),
-      });
-
-      const data = await res.json();
-
-      login(data.user);
-      localStorage.setItem("token", data.token);
-
-      setMessage("Registered successfully");
-      setShowRegister(false);
-
-    } catch {
-      setIsError(true);
-      setMessage("Registration failed");
-    }
-  };
-
-  // ================= RESET PASSWORD =================
-  const handleResetPassword = async () => {
-  try {
-    const res = await fetch(`${API}/forgot-password`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ email }),
-    });
-
-    const data = await res.text();
-
-    if (!res.ok) {
-      throw new Error(data);
-    }
-
-    setMessage("Reset link sent to your email");
-    setIsError(false);
-    setShowReset(false);
-
-  } catch (err) {
-    setIsError(true);
-    setMessage(err.message || "Reset failed");
-  }
 };
 
-  // ================= OTP =================
-  const sendOtp = async () => {
-    await fetch(`${API}/send-otp`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        phone: countryCode + phone,
-      }),
-    });
+const handleEmailLogin = async () => {
+try {
+const res = await fetch(`${API_BASE}/email-login`, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ email, password }),
+});
 
-    setOtpSent(true);
-    setMessage("OTP sent");
-  };
+```
+  const data = await res.json();
 
-  const verifyOtp = async () => {
-    const res = await fetch(`${API}/phone-login`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        phone: countryCode + phone,
-        otp,
-      }),
-    });
+  if (!res.ok) throw new Error("Invalid email or password");
 
-    const data = await res.json();
+  finalizeLogin(data);
+} catch (err) {
+  setIsError(true);
+  setMessage(err.message);
+}
+```
 
-    login(data.user);
-    localStorage.setItem("token", data.token);
+};
 
-    setMessage("Login successful");
-    onClose();
-  };
+const handleRegister = async () => {
+try {
+const res = await fetch(`${API_BASE}/register`, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+email,
+password,
+name: email.split("@")[0],
+phone: "TEMP" + Date.now(),
+}),
+});
 
-  return (
-    <div className="modal-overlay">
-      <div className="modal-content">
+```
+  const data = await res.json();
 
-        <button className="close-btn" onClick={onClose}>×</button>
+  if (!res.ok) throw new Error("Registration failed");
 
-        <h2>Login</h2>
+  finalizeLogin(data);
+} catch (err) {
+  setIsError(true);
+  setMessage(err.message);
+}
+```
 
-        {message && (
-          <p style={{ color: isError ? "red" : "green" }}>
-            {message}
-          </p>
-        )}
+};
 
-        {/* TABS */}
+const handleResetPassword = async () => {
+try {
+const res = await fetch(`${API_BASE}/forgot-password`, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ email }),
+});
+
+```
+  if (!res.ok) throw new Error("Reset failed");
+
+  setMessage("Reset link sent to your email");
+  setShowReset(false);
+} catch (err) {
+  setIsError(true);
+  setMessage(err.message);
+}
+```
+
+};
+
+const sendOtp = async () => {
+try {
+await fetch(`${API_BASE}/send-otp`, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ phone: countryCode + phone }),
+});
+
+```
+  setOtpSent(true);
+  setMessage("OTP sent successfully");
+} catch {
+  setIsError(true);
+  setMessage("OTP failed");
+}
+```
+
+};
+
+const verifyOtp = async () => {
+try {
+const res = await fetch(`${API_BASE}/phone-login`, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ phone: countryCode + phone, otp }),
+});
+
+```
+  const data = await res.json();
+
+  if (!res.ok) throw new Error("Invalid OTP");
+
+  finalizeLogin(data);
+} catch {
+  setIsError(true);
+  setMessage("Invalid OTP");
+}
+```
+
+};
+
+return ( <div className="modal-overlay"> <div className="modal-content"> <button className="close-btn" onClick={onClose}>
+× </button>
+
+```
+    <h2>
+      {showRegister
+        ? "Register"
+        : showReset
+        ? "Reset Password"
+        : "Login"}
+    </h2>
+
+    {message && (
+      <p style={{ color: isError ? "red" : "green" }}>{message}</p>
+    )}
+
+    {!showRegister && !showReset && (
+      <>
         <div className="tabs">
           <button onClick={() => setActiveTab("google")}>Google</button>
           <button onClick={() => setActiveTab("phone")}>Phone</button>
           <button onClick={() => setActiveTab("email")}>Email</button>
         </div>
 
-        {/* GOOGLE */}
         {activeTab === "google" && (
           <GoogleLogin
             onSuccess={handleGoogleSuccess}
@@ -203,23 +199,13 @@ function LoginModal({ isOpen, onClose }) {
           />
         )}
 
-        {/* PHONE */}
         {activeTab === "phone" && (
-          <div>
-            <select
-              value={countryCode}
-              onChange={(e) => setCountryCode(e.target.value)}
-            >
-              <option value="+91">🇮🇳 +91</option>
-              <option value="+1">🇺🇸 +1</option>
-            </select>
-
+          <>
             <input
               placeholder="Phone"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
             />
-
             {!otpSent ? (
               <button onClick={sendOtp}>Send OTP</button>
             ) : (
@@ -232,78 +218,60 @@ function LoginModal({ isOpen, onClose }) {
                 <button onClick={verifyOtp}>Verify</button>
               </>
             )}
-          </div>
+          </>
         )}
 
-        {/* EMAIL */}
-       {activeTab === "email" && !showReset && (
-          <div>
+        {activeTab === "email" && (
+          <>
             <input
               placeholder="Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
-
             <input
               type="password"
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
-
             <button onClick={handleEmailLogin}>Login</button>
-
-            <p onClick={() => setShowRegister(true)}>New user? Sign Up</p>
-            <p onClick={() => setShowReset(true)}>Forgot Password?</p>
-          </div>
+          </>
         )}
+      </>
+    )}
 
-       {showRegister && (
-  <div className="login-section">
-    <h4>Create Account</h4>
+    {showRegister && (
+      <>
+        <input
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+        <button onClick={handleRegister}>Register</button>
+      </>
+    )}
 
-    <input
-      placeholder="Email"
-      value={email}
-      onChange={(e) => setEmail(e.target.value)}
-    />
-
-    <input
-      type="password"
-      placeholder="Password"
-      value={password}
-      onChange={(e) => setPassword(e.target.value)}
-    />
-
-    <button onClick={handleRegister}>
-      Create Account
-    </button>
-
-    <p onClick={() => setShowRegister(false)}>Back to Login</p>
+    {showReset && (
+      <>
+        <input
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <button onClick={handleResetPassword}>Reset Password</button>
+      </>
+    )}
   </div>
-)}
+</div>
+```
 
-        {showReset && (
-  <div className="login-section">
-    <h4>Reset Password</h4>
-
-    <input
-      placeholder="Enter your email"
-      value={email}
-      onChange={(e) => setEmail(e.target.value)}
-    />
-
-    <button onClick={handleResetPassword}>
-      Send Reset Link
-    </button>
-
-    <p onClick={() => setShowReset(false)}>Back to Login</p>
-  </div>
-)}
-
-      </div>
-    </div>
-  );
+);
 }
 
 export default LoginModal;
