@@ -29,33 +29,33 @@ function LoginModal({ isOpen, onClose }) {
 
   // ================= GOOGLE LOGIN =================
   const handleGoogleSuccess = async (cred) => {
-    try {
-      const user = jwtDecode(cred.credential);
+  try {
+    const token = cred.credential;
 
-      const res = await fetch(`${API}/google`, {   // ✅ FIXED
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: user.email,
-          name: user.name,
-        }),
-      });
+    console.log("Google Token:", token);
 
-      if (!res.ok) throw new Error();
+    const res = await fetch(`${API_BASE}/google`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ token })
+    });
 
-      const data = await res.json();
+    const data = await res.json();
 
-      login(data.user);
-      localStorage.setItem("token", data.token);
-
-      setMessage("Google login successful");
-      onClose();
-
-    } catch (err) {
-      setIsError(true);
-      setMessage("Google login failed");
+    if (!res.ok) {
+      throw new Error("Backend login failed");
     }
-  };
+
+    finalizeLogin(data);
+
+  } catch (err) {
+    console.error("Google Login Error:", err);
+    setIsError(true);
+    setMessage("Google login failed");
+  }
+};
 
   // ================= EMAIL LOGIN =================
   const handleEmailLogin = async () => {
