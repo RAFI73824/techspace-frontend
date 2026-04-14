@@ -22,14 +22,12 @@ const [showReset, setShowReset] = useState(false);
 
 if (!isOpen) return null;
 
-// ✅ Finalize login
 const finalizeLogin = (data) => {
 login(data.user);
 localStorage.setItem("token", data.token);
 onClose();
 };
 
-// ✅ Google login (FIXED)
 const handleGoogleSuccess = async (cred) => {
 try {
 const token = cred.credential;
@@ -38,9 +36,9 @@ const token = cred.credential;
   const res = await fetch(`${API_BASE}/google`, {
     method: "POST",
     headers: {
-      "Content-Type": "application/json",
+      "Content-Type": "application/json"
     },
-    body: JSON.stringify({ token }),
+    body: JSON.stringify({ token })
   });
 
   const data = await res.json();
@@ -48,6 +46,7 @@ const token = cred.credential;
   if (!res.ok) throw new Error("Google login failed");
 
   finalizeLogin(data);
+
 } catch (err) {
   console.error(err);
   setIsError(true);
@@ -62,7 +61,7 @@ try {
 const res = await fetch(`${API_BASE}/email-login`, {
 method: "POST",
 headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ email, password }),
+body: JSON.stringify({ email, password })
 });
 
 ```
@@ -71,6 +70,7 @@ body: JSON.stringify({ email, password }),
   if (!res.ok) throw new Error("Invalid email or password");
 
   finalizeLogin(data);
+
 } catch (err) {
   setIsError(true);
   setMessage(err.message);
@@ -88,8 +88,8 @@ body: JSON.stringify({
 email,
 password,
 name: email.split("@")[0],
-phone: "TEMP" + Date.now(),
-}),
+phone: "TEMP" + Date.now()
+})
 });
 
 ```
@@ -98,6 +98,7 @@ phone: "TEMP" + Date.now(),
   if (!res.ok) throw new Error("Registration failed");
 
   finalizeLogin(data);
+
 } catch (err) {
   setIsError(true);
   setMessage(err.message);
@@ -111,7 +112,7 @@ try {
 const res = await fetch(`${API_BASE}/forgot-password`, {
 method: "POST",
 headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ email }),
+body: JSON.stringify({ email })
 });
 
 ```
@@ -119,6 +120,7 @@ body: JSON.stringify({ email }),
 
   setMessage("Reset link sent to your email");
   setShowReset(false);
+
 } catch (err) {
   setIsError(true);
   setMessage(err.message);
@@ -132,12 +134,13 @@ try {
 await fetch(`${API_BASE}/send-otp`, {
 method: "POST",
 headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ phone: countryCode + phone }),
+body: JSON.stringify({ phone: countryCode + phone })
 });
 
 ```
   setOtpSent(true);
   setMessage("OTP sent successfully");
+
 } catch {
   setIsError(true);
   setMessage("OTP failed");
@@ -151,7 +154,7 @@ try {
 const res = await fetch(`${API_BASE}/phone-login`, {
 method: "POST",
 headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ phone: countryCode + phone, otp }),
+body: JSON.stringify({ phone: countryCode + phone, otp })
 });
 
 ```
@@ -160,6 +163,7 @@ body: JSON.stringify({ phone: countryCode + phone, otp }),
   if (!res.ok) throw new Error("Invalid OTP");
 
   finalizeLogin(data);
+
 } catch {
   setIsError(true);
   setMessage("Invalid OTP");
@@ -168,16 +172,11 @@ body: JSON.stringify({ phone: countryCode + phone, otp }),
 
 };
 
-return ( <div className="modal-overlay"> <div className="modal-content"> <button className="close-btn" onClick={onClose}>
-× </button>
+return ( <div className="modal-overlay"> <div className="modal-content"> <button className="close-btn" onClick={onClose}>×</button>
 
 ```
     <h2>
-      {showRegister
-        ? "Register"
-        : showReset
-        ? "Reset Password"
-        : "Login"}
+      {showRegister ? "Register" : showReset ? "Reset Password" : "Login"}
     </h2>
 
     {message && (
